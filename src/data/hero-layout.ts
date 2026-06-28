@@ -1,0 +1,173 @@
+export const HERO_CANVAS = {
+  width: 1448,
+  height: 1086,
+} as const;
+
+export type HeroRect = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+
+export type HeroCardSlotId =
+  | "ai-active"
+  | "new-lead"
+  | "automation"
+  | "property"
+  | "appointment"
+  | "conversion";
+
+export type HeroCardSlot = {
+  id: HeroCardSlotId;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rotate: number;
+  reference: string;
+};
+
+export const HERO_Z_INDEX = {
+  background: 0,
+  slots: 10,
+  phone: 20,
+  cards: 25,
+  chrome: 30,
+  debug: 40,
+} as const;
+
+export const HERO_PHONE: HeroRect = {
+  x: 504,
+  y: 382,
+  width: 441,
+  height: 704,
+};
+
+/** Screen inset relative to mao-celular.png (441×704). Entrega 3 only — not rendered in Entrega 1. */
+export const HERO_SCREEN = {
+  inset: {
+    x: 74,
+    y: 19,
+    width: 241,
+    height: 521,
+  },
+  radius: {
+    top: 29,
+    bottom: 29,
+  },
+} as const;
+
+export const HERO_CIRCLES = [
+  { cx: 724, cy: 700, radius: 460 },
+  { cx: 724, cy: 700, radius: 340 },
+  { cx: 724, cy: 700, radius: 230 },
+] as const;
+
+export const HERO_GLOW = {
+  cx: 724,
+  cy: 650,
+  radius: 420,
+  inner: "rgba(245, 239, 93, 0.35)",
+  mid: "rgba(157, 244, 169, 0.28)",
+  outer: "rgba(255, 255, 255, 0)",
+} as const;
+
+export const HERO_HEADER = {
+  logo: { x: 80, y: 36 },
+  nav: { y: 48 },
+  cta: { x: 1230, y: 36 },
+} as const;
+
+export const HERO_COPY = {
+  headline: {
+    y: 118,
+    maxWidth: 920,
+    fontSize: 61,
+    lineHeight: 1.08,
+  },
+  subtitle: {
+    y: 262,
+    maxWidth: 680,
+    fontSize: 19,
+    lineHeight: 1.42,
+  },
+} as const;
+
+export const HERO_CARD_SLOTS: HeroCardSlot[] = [
+  {
+    id: "ai-active",
+    x: 205,
+    y: 410,
+    width: 260,
+    height: 86,
+    rotate: -6,
+    reference: "docs/reference/cards/ai-active-reference.png",
+  },
+  {
+    id: "new-lead",
+    x: 1008,
+    y: 378,
+    width: 292,
+    height: 92,
+    rotate: 0,
+    reference: "docs/reference/cards/new-lead-reference.png",
+  },
+  {
+    id: "automation",
+    x: 252,
+    y: 558,
+    width: 250,
+    height: 182,
+    rotate: 0,
+    reference: "docs/reference/cards/automation-reference.png",
+  },
+  {
+    id: "property",
+    x: 966,
+    y: 602,
+    width: 282,
+    height: 172,
+    rotate: 0,
+    reference: "docs/reference/cards/property-reference.png",
+  },
+  {
+    id: "appointment",
+    x: 178,
+    y: 840,
+    width: 294,
+    height: 120,
+    rotate: -6,
+    reference: "docs/reference/cards/appointment-reference.png",
+  },
+  {
+    id: "conversion",
+    x: 1138,
+    y: 880,
+    width: 252,
+    height: 102,
+    rotate: -5,
+    reference: "docs/reference/cards/conversion-reference.png",
+  },
+];
+
+export function computeHeroScale(
+  viewportWidth: number,
+  viewportHeight: number,
+): number {
+  return Math.min(
+    viewportWidth / HERO_CANVAS.width,
+    viewportHeight / HERO_CANVAS.height,
+    1,
+  );
+}
+
+export function isHeroDebugEnabled(
+  searchParams?: URLSearchParams | null,
+): boolean {
+  if (process.env.NEXT_PUBLIC_HERO_DEBUG === "1") {
+    return true;
+  }
+
+  return searchParams?.get("heroDebug") === "1";
+}

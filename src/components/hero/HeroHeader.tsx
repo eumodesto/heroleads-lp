@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { HERO_CANVAS, HERO_HEADER, HERO_Z_INDEX } from "@/data/hero-layout";
 
 export function HeroHeader() {
@@ -13,16 +15,13 @@ export function HeroHeader() {
         }}
         aria-label="Heroleads"
       >
-        <span className="relative grid size-9 place-items-center">
-          <span className="absolute left-1/2 top-0 h-4 w-5 -translate-x-1/2 rounded-[6px] bg-[#00d919]" />
-          <span className="absolute bottom-0 left-1/2 h-4 w-5 -translate-x-1/2 rounded-[6px] bg-[#00d919]" />
-          <span className="absolute left-0 top-1/2 h-5 w-4 -translate-y-1/2 rounded-[6px] bg-[#00d919]" />
-          <span className="absolute right-0 top-1/2 h-5 w-4 -translate-y-1/2 rounded-[6px] bg-[#00d919]" />
-          <span className="relative size-3 rounded-full bg-white" />
-        </span>
-        <span className="text-[34px] font-medium leading-none text-black">
-          heroleads
-        </span>
+        <Image
+          src="/images/hero/logotipo-heroleads-horizontal.svg"
+          alt="Heroleads"
+          width={202}
+          height={35}
+          priority
+        />
       </a>
 
       <nav

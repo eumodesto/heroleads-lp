@@ -1,68 +1,13 @@
 import Image from "next/image";
 import { HERO_SCREEN } from "@/data/hero-layout";
 import {
-  HERO_MOTION,
-  whatsappMessageMotionTarget,
-} from "./motion/hero-motion-config";
+  heroAssistant,
+  heroConversationMessages,
+} from "../data/hero-conversation";
+import { HERO_MOTION } from "../motion/hero-motion-config";
+import { WhatsAppMessage } from "./WhatsAppMessage";
 
 const ICON_PATH = "/icons/whatsapp-screen";
-
-type ChatMessage = {
-  id: string;
-  step: number;
-  author?: string;
-  text: string;
-  time: string;
-  tone?: "green" | "teal" | "red" | "purple";
-  variant: "incoming" | "outgoing";
-  status?: "single" | "double";
-};
-
-const chatMessages: ChatMessage[] = [
-  {
-    id: "context-lead",
-    step: 1,
-    author: "Facebook Ads",
-    text: "Sobrado no Residencial Giverny\nSorocaba • Código CA0017",
-    time: "10:24",
-    tone: "teal",
-    variant: "incoming",
-  },
-  {
-    id: "amanda-first",
-    step: 2,
-    author: "Amanda",
-    text: "Olá! Vi o anúncio do Sobrado no Residencial Giverny e gostaria de saber mais.",
-    time: "10:24",
-    tone: "green",
-    variant: "incoming",
-  },
-  {
-    id: "ana-intro",
-    step: 3,
-    text: "Olá, Amanda! Sou a Ana, assistente virtual do Maurício. Posso te passar os detalhes.",
-    time: "10:25",
-    variant: "outgoing",
-    status: "double",
-  },
-  {
-    id: "amanda-visit",
-    step: 4,
-    author: "Amanda",
-    text: "Quero saber sobre quartos, valor e disponibilidade para visita.",
-    time: "10:26",
-    tone: "purple",
-    variant: "incoming",
-  },
-  {
-    id: "ana-details",
-    step: 5,
-    text: "O sobrado tem 3 quartos, valor de R$ 750.000 e posso agendar uma visita para você.",
-    time: "10:27",
-    variant: "outgoing",
-    status: "double",
-  },
-];
 
 function WhatsAppIcon({
   name,
@@ -116,10 +61,10 @@ function ChatHeader() {
       </div>
       <div className="min-w-0 flex-1">
         <p className="truncate text-[12px] font-semibold leading-[1.05] tracking-[-0.01em]">
-          Ana IA
+          {heroAssistant.name} IA
         </p>
         <p className="mt-[2px] truncate text-[8px] font-medium leading-none text-white/78">
-          Assistente do Maurício
+          {heroAssistant.role}
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-[10px] opacity-95">
@@ -137,72 +82,34 @@ function ChatHeader() {
 
 function DatePill() {
   return (
-    <div className="relative z-10 self-center rounded-[7px] bg-[#e7f1f5] px-[9px] py-[4px] text-[7px] font-semibold uppercase leading-none text-[#75838a] shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
-      Hoje
-    </div>
-  );
-}
-
-function Bubble({ message }: { message: ChatMessage }) {
-  const incoming = message.variant === "incoming";
-  const authorColor =
-    message.tone === "red"
-      ? "text-[#f0435f]"
-      : message.tone === "purple"
-        ? "text-[#7459ff]"
-        : "text-[#00a884]";
-
-  return (
     <div
-      data-motion={whatsappMessageMotionTarget(message.id)}
-      data-whatsapp-message={message.id}
-      data-scroll-step={message.step}
-      className={`relative z-10 flex ${incoming ? "justify-start" : "justify-end"}`}
+      data-motion={HERO_MOTION.whatsappDatePill}
+      className="relative z-10 shrink-0 self-center rounded-[7px] bg-[#e7f1f5] px-[9px] py-[4px] text-[8px] font-semibold uppercase leading-none text-[#75838a] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
     >
-      <div
-        className={`relative max-w-[88%] whitespace-pre-line px-[9px] pb-[5px] pt-[7px] text-[8.6px] leading-[1.28] shadow-[0_1px_2px_rgba(0,0,0,0.12)] ${
-          incoming
-            ? "rounded-[8px] rounded-tl-[2px] bg-white text-[#202c24]"
-            : "rounded-[8px] rounded-tr-[2px] bg-[#d9fdd3] text-[#1f2c24]"
-        }`}
-      >
-        {incoming ? (
-          <span className="absolute -left-[4px] top-0 h-0 w-0 border-y-[5px] border-r-[6px] border-y-transparent border-r-white" />
-        ) : (
-          <span className="absolute -right-[4px] top-0 h-0 w-0 border-l-[6px] border-y-[5px] border-l-[#d9fdd3] border-y-transparent" />
-        )}
-        {message.author ? (
-          <p className={`mb-[3px] text-[8px] font-bold leading-none ${authorColor}`}>
-            {message.author}
-          </p>
-        ) : null}
-        <p>{message.text}</p>
-        <div className="mt-[2px] flex items-center justify-end gap-[3px]">
-          <span className="text-[6.5px] font-medium leading-none text-[#7d8981]">
-            {message.time}
-          </span>
-          {!incoming && message.status ? (
-            <WhatsAppIcon
-              name={message.status === "double" ? "double-check" : "single-check"}
-              size={10}
-              className="h-[6px] w-[10px]"
-            />
-          ) : null}
-        </div>
-      </div>
+      Hoje
     </div>
   );
 }
 
 function ChatBody() {
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col gap-[7px] overflow-hidden bg-[#efe7dc] px-[9px] py-[8px]">
+    <div className="relative min-h-0 flex-1 overflow-hidden bg-[#efe7dc]">
       <div className="absolute inset-0 opacity-[0.13] [background-image:radial-gradient(circle_at_8px_8px,#726b5f_0.7px,transparent_1px),radial-gradient(circle_at_17px_18px,#9d9589_0.7px,transparent_1px)] [background-size:20px_20px]" />
       <div className="absolute inset-0 bg-[#fffaf2]/55" />
-      <DatePill />
-      {chatMessages.map((message) => (
-        <Bubble key={message.id} message={message} />
-      ))}
+      <div
+        data-motion={HERO_MOTION.whatsappChatViewport}
+        className="relative h-full overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.35)_9%,black_22%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.35)_9%,black_22%,black_100%)]"
+      >
+        <div
+          data-motion={HERO_MOTION.whatsappChatStream}
+          className="relative flex flex-col gap-[7px] px-[9px] py-[8px] will-change-transform"
+        >
+          <DatePill />
+          {heroConversationMessages.map((message) => (
+            <WhatsAppMessage key={message.id} message={message} />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

@@ -68,8 +68,8 @@ export const HERO_GLOW = {
   cx: 724,
   cy: 650,
   radius: 420,
-  inner: "rgba(245, 239, 93, 0.35)",
-  mid: "rgba(157, 244, 169, 0.28)",
+  inner: "rgba(211, 255, 88, 0.55)",
+  mid: "rgba(79, 239, 118, 0.38)",
   outer: "rgba(255, 255, 255, 0)",
 } as const;
 
@@ -94,59 +94,74 @@ export const HERO_COPY = {
   },
 } as const;
 
+/** Margem interna entre cards e borda do celular (enquadramento diagramático). */
+const HERO_CARD_FRAME_GAP = 72;
+
+const HERO_PHONE_LEFT = HERO_PHONE.x;
+const HERO_PHONE_RIGHT = HERO_PHONE.x + HERO_PHONE.width;
+
+/** Colunas alinhadas pela borda interna (voltada para o celular). */
+const HERO_CARD_LEFT_INNER = HERO_PHONE_LEFT - HERO_CARD_FRAME_GAP;
+const HERO_CARD_RIGHT_INNER = HERO_PHONE_RIGHT + HERO_CARD_FRAME_GAP;
+
+/** Três faixas verticais simétricas ao redor do dispositivo. */
+const HERO_CARD_ROW_TOP = 394;
+const HERO_CARD_ROW_MIDDLE = 554;
+const HERO_CARD_ROW_BOTTOM = 816;
+
 export const HERO_CARD_SLOTS: HeroCardSlot[] = [
   {
     id: "ai-active",
-    x: 205,
-    y: 410,
+    x: HERO_CARD_LEFT_INNER - 260,
+    y: HERO_CARD_ROW_TOP,
     width: 260,
     height: 86,
-    rotate: -6,
+    rotate: -4,
     reference: "docs/reference/cards/ai-active-reference.png",
   },
   {
     id: "new-lead",
-    x: 1008,
-    y: 378,
+    x: HERO_CARD_RIGHT_INNER,
+    y: HERO_CARD_ROW_TOP,
     width: 292,
     height: 92,
-    rotate: 0,
+    rotate: 4,
     reference: "docs/reference/cards/new-lead-reference.png",
   },
   {
     id: "automation",
-    x: 252,
-    y: 558,
+    x: HERO_CARD_LEFT_INNER - 250,
+    y: HERO_CARD_ROW_MIDDLE,
     width: 250,
     height: 182,
-    rotate: 0,
+    rotate: -3,
     reference: "docs/reference/cards/automation-reference.png",
   },
   {
     id: "property",
-    x: 966,
-    y: 602,
+    x: HERO_CARD_RIGHT_INNER,
+    y: HERO_CARD_ROW_MIDDLE + 4,
     width: 282,
     height: 172,
-    rotate: 0,
+    rotate: 3,
     reference: "docs/reference/cards/property-reference.png",
   },
   {
     id: "appointment",
-    x: 178,
-    y: 840,
+    x: HERO_CARD_LEFT_INNER - 294,
+    y: HERO_CARD_ROW_BOTTOM,
     width: 294,
     height: 120,
-    rotate: -6,
+    rotate: -4,
     reference: "docs/reference/cards/appointment-reference.png",
   },
   {
     id: "conversion",
-    x: 1138,
-    y: 880,
+    x: HERO_CARD_RIGHT_INNER,
+    y: HERO_CARD_ROW_BOTTOM + 6,
     width: 252,
     height: 102,
-    rotate: -5,
+    rotate: 4,
     reference: "docs/reference/cards/conversion-reference.png",
   },
 ];

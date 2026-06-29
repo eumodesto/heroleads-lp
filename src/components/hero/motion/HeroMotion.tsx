@@ -4,9 +4,16 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { RefObject } from "react";
-import type { HeroCardSlotId } from "@/data/hero-layout";
 import { HERO_MOTION } from "./hero-motion-config";
-import { cardMotionSelector, dataMotionSelector } from "./hero-selectors";
+import { dataMotionSelector } from "./hero-selectors";
+import {
+  appendScrollNarrativeToTimeline,
+  hideScenePeripherals,
+  playFirstMessageEntrance,
+  preparePostIntroScrollState,
+  resetScrollNarrative,
+  setupStaticNarrative,
+} from "./hero-scroll-narrative";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -14,32 +21,13 @@ type HeroMotionProps = {
   scope: RefObject<HTMLElement | null>;
 };
 
-const INTRO_CARD_IDS: HeroCardSlotId[] = [
-  "ai-active",
-  "new-lead",
-  "automation",
-  "property",
-  "appointment",
-  "conversion",
-];
-
-const INTRO_NON_ROTATED_CARD_IDS: HeroCardSlotId[] = [
-  "new-lead",
-  "automation",
-  "property",
-];
-
 const INTRO_TIMING = {
-  glowDuration: 0.72,
-  glowSettleDuration: 0.42,
-  glowSecondPulseDuration: 0.44,
-  glowFinalSettleDuration: 0.5,
-  phoneEnterDuration: 1.14,
-  phoneSettleDuration: 0.22,
-  titleDuration: 0.64,
-  subtitleDuration: 0.58,
-  cardsDuration: 0.86,
-  cardStagger: 0.035,
+  glowFirstPulse: 0.78,
+  glowSettle: 0.36,
+  glowSecondPulse: 0.52,
+  glowFinalSettle: 0.46,
+  phoneEnterDuration: 1.18,
+  phoneSwayDuration: 0.26,
 } as const;
 
 const SCROLL_STORY = {
@@ -55,7 +43,7 @@ const SCROLL_STORY = {
 export function HeroMotion({ scope }: HeroMotionProps) {
   useGSAP(
     () => {
-      const setHeroMotionState = (state: "running" | "complete") => {
+      const setHeroMotionState = (state: "preload" | "running" | "complete") => {
         if (scope.current) {
           scope.current.dataset.heroMotionState = state;
         }
@@ -63,11 +51,6 @@ export function HeroMotion({ scope }: HeroMotionProps) {
 
       const glow = dataMotionSelector(HERO_MOTION.glow);
       const phoneStage = dataMotionSelector(HERO_MOTION.phoneStage);
-      const title = dataMotionSelector(HERO_MOTION.title);
-      const subtitle = dataMotionSelector(HERO_MOTION.subtitle);
-      const cards = INTRO_CARD_IDS.map(cardMotionSelector);
-      const nonRotatedCards = INTRO_NON_ROTATED_CARD_IDS.map(cardMotionSelector);
-      const nonCardTargets = [glow, phoneStage, title, subtitle];
       let scrollTimeline: gsap.core.Timeline | null = null;
       let desktopScrollMedia: gsap.MatchMedia | null = null;
 
@@ -77,33 +60,29 @@ export function HeroMotion({ scope }: HeroMotionProps) {
         scrollTimeline = null;
         desktopScrollMedia?.revert();
         desktopScrollMedia = null;
+        if (scope.current) {
+          resetScrollNarrative(scope.current);
+        }
         gsap.set([phoneStage, glow], {
           clearProps: "transform,opacity,visibility,filter",
         });
       };
 
-      const restoreFinalState = (cardsWereAnimated = true) => {
-        setHeroMotionState("complete");
-
-        gsap.set(nonCardTargets, {
-          clearProps: "opacity,visibility,transform,filter",
-        });
-
-        if (!cardsWereAnimated) {
-          gsap.set(cards, {
-            clearProps: "opacity,visibility,filter",
-          });
+      const finishIntroAndStartStory = () => {
+        const root = scope.current;
+        if (!root) {
           return;
         }
 
-        gsap.set(cards, {
-          autoAlpha: 1,
-          scale: 1,
-          clearProps: "opacity,visibility,filter",
+        setHeroMotionState("complete");
+
+        gsap.set([glow, phoneStage], {
+          clearProps: "opacity,visibility,transform,filter",
         });
-        gsap.set(nonRotatedCards, {
-          clearProps: "transform",
-        });
+
+        preparePostIntroScrollState(root);
+        playFirstMessageEntrance(root);
+        setupScrollStory();
       };
 
       const setupScrollStory = () => {
@@ -152,6 +131,8 @@ export function HeroMotion({ scope }: HeroMotionProps) {
               0,
             );
 
+          appendScrollNarrativeToTimeline(scrollTimeline, root);
+
           ScrollTrigger.refresh();
 
           return () => {
@@ -161,6 +142,14 @@ export function HeroMotion({ scope }: HeroMotionProps) {
             gsap.set([phoneStage, glow], {
               clearProps: "transform,opacity,visibility,filter",
             });
+          };
+        });
+
+        desktopScrollMedia.add("(max-width: 1023px)", () => {
+          setupStaticNarrative(root);
+
+          return () => {
+            resetScrollNarrative(root);
           };
         });
       };
@@ -176,43 +165,35 @@ export function HeroMotion({ scope }: HeroMotionProps) {
           (context) => {
             if (context.conditions?.reduce) {
               killScrollStory();
-              restoreFinalState(false);
+              setHeroMotionState("complete");
+              if (scope.current) {
+                setupStaticNarrative(scope.current);
+              }
               return;
             }
 
             gsap.set(glow, {
               autoAlpha: 0.48,
-              scale: 0.88,
+              scale: 0.86,
               transformOrigin: "50% 60%",
             });
             gsap.set(phoneStage, {
               autoAlpha: 0,
               y: 42,
-              rotate: -2,
-              scale: 0.965,
+              rotate: -2.5,
+              scale: 0.96,
               transformOrigin: "50% 72%",
             });
-            gsap.set(title, {
-              autoAlpha: 0,
-              y: 18,
-            });
-            gsap.set(subtitle, {
-              autoAlpha: 0,
-              y: 12,
-            });
-            gsap.set(cards, {
-              autoAlpha: 0.22,
-              scale: 0.988,
-              transformOrigin: "50% 50%",
-            });
+
+            if (scope.current) {
+              hideScenePeripherals(scope.current);
+            }
+
             setHeroMotionState("running");
 
             const timeline = gsap.timeline({
               defaults: { ease: "power3.out" },
-              onComplete: () => {
-                restoreFinalState();
-                setupScrollStory();
-              },
+              onComplete: finishIntroAndStartStory,
             });
 
             timeline
@@ -220,8 +201,8 @@ export function HeroMotion({ scope }: HeroMotionProps) {
                 glow,
                 {
                   autoAlpha: 1,
-                  scale: 1.2,
-                  duration: INTRO_TIMING.glowDuration,
+                  scale: 1.34,
+                  duration: INTRO_TIMING.glowFirstPulse,
                   ease: "sine.inOut",
                 },
                 0,
@@ -229,17 +210,17 @@ export function HeroMotion({ scope }: HeroMotionProps) {
               .to(
                 glow,
                 {
-                  scale: 1.02,
-                  duration: INTRO_TIMING.glowSettleDuration,
+                  scale: 0.9,
+                  duration: INTRO_TIMING.glowSettle,
                   ease: "sine.inOut",
                 },
-                0.72,
+                0.78,
               )
               .to(
                 glow,
                 {
-                  scale: 1.12,
-                  duration: INTRO_TIMING.glowSecondPulseDuration,
+                  scale: 1.28,
+                  duration: INTRO_TIMING.glowSecondPulse,
                   ease: "sine.inOut",
                 },
                 1.14,
@@ -248,10 +229,10 @@ export function HeroMotion({ scope }: HeroMotionProps) {
                 glow,
                 {
                   scale: 1,
-                  duration: INTRO_TIMING.glowFinalSettleDuration,
+                  duration: INTRO_TIMING.glowFinalSettle,
                   ease: "sine.inOut",
                 },
-                1.58,
+                1.66,
               )
               .to(
                 phoneStage,
@@ -262,64 +243,43 @@ export function HeroMotion({ scope }: HeroMotionProps) {
                   scale: 1,
                   duration: INTRO_TIMING.phoneEnterDuration,
                 },
-                0.14,
+                0.12,
               )
               .to(
                 phoneStage,
                 {
-                  rotate: 0.78,
-                  duration: INTRO_TIMING.phoneSettleDuration,
+                  rotate: 1.15,
+                  duration: INTRO_TIMING.phoneSwayDuration,
                   ease: "sine.inOut",
                 },
-                1.1,
+                1.08,
               )
               .to(
                 phoneStage,
                 {
-                  rotate: -0.34,
-                  duration: INTRO_TIMING.phoneSettleDuration,
+                  rotate: -0.62,
+                  duration: INTRO_TIMING.phoneSwayDuration,
                   ease: "sine.inOut",
                 },
-                1.33,
+                1.34,
+              )
+              .to(
+                phoneStage,
+                {
+                  rotate: 0.28,
+                  duration: INTRO_TIMING.phoneSwayDuration * 0.85,
+                  ease: "sine.inOut",
+                },
+                1.6,
               )
               .to(
                 phoneStage,
                 {
                   rotate: 0,
-                  duration: INTRO_TIMING.phoneSettleDuration,
+                  duration: INTRO_TIMING.phoneSwayDuration * 0.75,
                   ease: "sine.inOut",
                 },
-                1.56,
-              )
-              .to(
-                title,
-                {
-                  autoAlpha: 1,
-                  y: 0,
-                  duration: INTRO_TIMING.titleDuration,
-                },
-                0.86,
-              )
-              .to(
-                subtitle,
-                {
-                  autoAlpha: 1,
-                  y: 0,
-                  duration: INTRO_TIMING.subtitleDuration,
-                  ease: "power2.out",
-                },
-                1.16,
-              )
-              .to(
-                cards,
-                {
-                  autoAlpha: 1,
-                  scale: 1,
-                  duration: INTRO_TIMING.cardsDuration,
-                  ease: "power2.out",
-                  stagger: INTRO_TIMING.cardStagger,
-                },
-                1.42,
+                1.82,
               );
 
             gsap.ticker.wake();
@@ -335,11 +295,9 @@ export function HeroMotion({ scope }: HeroMotionProps) {
         return () => {
           killScrollStory();
           media.revert();
-          restoreFinalState();
         };
       } catch {
         killScrollStory();
-        restoreFinalState();
       }
     },
     { scope },

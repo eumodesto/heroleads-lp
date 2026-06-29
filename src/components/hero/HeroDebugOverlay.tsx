@@ -17,7 +17,7 @@ export function HeroDebugOverlay({ enabled = false }: HeroDebugOverlayProps) {
       aria-hidden="true"
     >
       <Image
-        src="/dev/hero-reference.png"
+        src="/dev/hero-reference.webp"
         alt=""
         width={HERO_CANVAS.width}
         height={HERO_CANVAS.height}

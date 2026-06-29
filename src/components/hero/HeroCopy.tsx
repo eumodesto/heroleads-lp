@@ -6,9 +6,9 @@ export function HeroCopy() {
     <>
       <h1
         data-motion={HERO_MOTION.title}
-        className="absolute -translate-x-1/2 text-center font-semibold tracking-[-0.02em] text-black"
+        className="absolute text-center font-semibold tracking-[-0.02em] text-black"
         style={{
-          left: HERO_CANVAS.width / 2,
+          left: (HERO_CANVAS.width - HERO_COPY.headline.maxWidth) / 2,
           top: HERO_COPY.headline.y,
           width: HERO_COPY.headline.maxWidth,
           fontSize: HERO_COPY.headline.fontSize,
@@ -23,9 +23,9 @@ export function HeroCopy() {
 
       <p
         data-motion={HERO_MOTION.subtitle}
-        className="absolute -translate-x-1/2 text-center font-medium text-[#4f4f52]"
+        className="absolute text-center font-medium text-[#4f4f52]"
         style={{
-          left: HERO_CANVAS.width / 2,
+          left: (HERO_CANVAS.width - HERO_COPY.subtitle.maxWidth) / 2,
           top: HERO_COPY.subtitle.y,
           width: HERO_COPY.subtitle.maxWidth,
           fontSize: HERO_COPY.subtitle.fontSize,
@@ -33,9 +33,8 @@ export function HeroCopy() {
           zIndex: HERO_Z_INDEX.chrome,
         }}
       >
-        Ofereça um atendimento padronizado e disponível 24 horas por dia, para
-        não perder nenhuma oportunidade por falta das respostas certas e uma
-        apresentação de qualidade.
+        Ofereça um atendimento padronizado e disponível 24 horas por dia na sua
+        Imobiliária
       </p>
     </>
   );

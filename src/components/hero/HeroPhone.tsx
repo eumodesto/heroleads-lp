@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { HERO_PHONE, HERO_Z_INDEX } from "@/data/hero-layout";
 import { HERO_MOTION } from "./motion/hero-motion-config";
-import { PhoneWhatsAppChat } from "./PhoneWhatsAppChat";
+import { PhoneWhatsAppChat } from "./phone/PhoneWhatsAppChat";
 
 export function HeroPhone() {
   return (
@@ -19,7 +19,7 @@ export function HeroPhone() {
       <PhoneWhatsAppChat />
       <Image
         data-motion={HERO_MOTION.phone}
-        src="/images/hero/mao-celular-fundo-transparente.png"
+        src="/images/hero/mao-celular-fundo-transparente.webp"
         alt="Mão segurando celular Heroleads"
         width={HERO_PHONE.width}
         height={HERO_PHONE.height}

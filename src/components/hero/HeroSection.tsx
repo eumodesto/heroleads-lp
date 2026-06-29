@@ -16,35 +16,30 @@ import { HeroPhone } from "./HeroPhone";
 
 const HERO_PRELOAD_CSS = `
 @media (prefers-reduced-motion: no-preference) {
-  [data-hero-motion-state="preload"] [data-motion="hero-glow"] {
+  [data-hero-motion-state="preload"] [data-motion="hero-glow"],
+  [data-hero-motion-state="running"] [data-motion="hero-glow"] {
     opacity: 0.48;
-    transform: scale(0.88);
+    transform: scale(0.86);
     transform-origin: 50% 60%;
   }
 
-  [data-hero-motion-state="preload"] [data-motion="hero-phone-stage"] {
+  [data-hero-motion-state="preload"] [data-motion="hero-phone-stage"],
+  [data-hero-motion-state="running"] [data-motion="hero-phone-stage"] {
     opacity: 0;
     visibility: hidden;
-    transform: translateY(42px) rotate(-2deg) scale(0.965);
+    transform: translateY(42px) rotate(-2.5deg) scale(0.96);
     transform-origin: 50% 72%;
   }
 
-  [data-hero-motion-state="preload"] [data-motion="hero-title"] {
+  [data-hero-motion-state="preload"] [data-motion^="hero-card-"],
+  [data-hero-motion-state="running"] [data-motion^="hero-card-"],
+  [data-hero-motion-state="preload"] [data-motion^="whatsapp-message-"],
+  [data-hero-motion-state="running"] [data-motion^="whatsapp-message-"],
+  [data-hero-motion-state="preload"] [data-motion="whatsapp-date-pill"],
+  [data-hero-motion-state="running"] [data-motion="whatsapp-date-pill"] {
     opacity: 0;
     visibility: hidden;
-    transform: translateY(18px);
-  }
-
-  [data-hero-motion-state="preload"] [data-motion="hero-subtitle"] {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(12px);
-  }
-
-  [data-hero-motion-state="preload"] [data-motion^="hero-card-"] {
-    opacity: 0.22;
-    scale: 0.988;
-    transform-origin: 50% 50%;
+    pointer-events: none;
   }
 }
 `;

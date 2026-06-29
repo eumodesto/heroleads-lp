@@ -13,7 +13,7 @@ export function HeroPhone() {
         top: HERO_PHONE.y,
         width: HERO_PHONE.width,
         height: HERO_PHONE.height,
-        zIndex: HERO_Z_INDEX.phone,
+        zIndex: HERO_Z_INDEX.chrome + 5,
       }}
     >
       <PhoneWhatsAppChat />

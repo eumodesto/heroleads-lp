@@ -3,6 +3,8 @@ import Image from "next/image";
 import { HERO_CANVAS, HERO_HEADER, HERO_Z_INDEX } from "@/data/hero-layout";
 import { HERO_MOTION } from "./motion/hero-motion-config";
 
+const HERO_HEADER_INTERACTIVE_Z_INDEX = HERO_Z_INDEX.debug + 10;
+
 export function HeroHeader() {
   return (
     <>
@@ -13,7 +15,7 @@ export function HeroHeader() {
         style={{
           left: HERO_HEADER.logo.x,
           top: HERO_HEADER.logo.y,
-          zIndex: HERO_Z_INDEX.chrome,
+          zIndex: HERO_HEADER_INTERACTIVE_Z_INDEX,
         }}
         aria-label="Heroleads"
       >
@@ -32,7 +34,7 @@ export function HeroHeader() {
         style={{
           left: HERO_CANVAS.width / 2,
           top: HERO_HEADER.nav.y,
-          zIndex: HERO_Z_INDEX.chrome,
+          zIndex: HERO_HEADER_INTERACTIVE_Z_INDEX,
         }}
       >
         <a className="transition hover:text-black" href="#quem-somos">
@@ -59,7 +61,7 @@ export function HeroHeader() {
         style={{
           left: HERO_HEADER.cta.x,
           top: HERO_HEADER.cta.y,
-          zIndex: HERO_Z_INDEX.chrome,
+          zIndex: HERO_HEADER_INTERACTIVE_Z_INDEX,
         }}
       >
         Fale com a gente

@@ -17,15 +17,15 @@ import { HeroPhone } from "./HeroPhone";
 const HERO_PRELOAD_CSS = `
 @media (prefers-reduced-motion: no-preference) {
   [data-hero-motion-state="preload"] [data-motion="hero-glow"] {
-    opacity: 0.68;
-    transform: scale(0.985);
+    opacity: 0.48;
+    transform: scale(0.88);
     transform-origin: 50% 60%;
   }
 
   [data-hero-motion-state="preload"] [data-motion="hero-phone-stage"] {
     opacity: 0;
     visibility: hidden;
-    transform: translateY(28px) rotate(-1.05deg) scale(0.985);
+    transform: translateY(42px) rotate(-2deg) scale(0.965);
     transform-origin: 50% 72%;
   }
 

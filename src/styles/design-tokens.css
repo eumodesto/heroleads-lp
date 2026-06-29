@@ -1,0 +1,213 @@
+/**
+ * Heroleads Design System — foundation tokens.
+ * Fonts are declared here but not loaded yet; fallbacks apply until typography is wired.
+ */
+
+:root {
+  /* ── Color: core ───────────────────────────────────────────── */
+  --hl-color-black: #000000;
+  --hl-color-white: #ffffff;
+  --hl-color-foreground: #171717;
+  --hl-color-muted: #525252;
+  --hl-color-subtle: #737373;
+  --hl-color-border: #e5e5e5;
+  --hl-color-border-strong: #d4d4d4;
+  --hl-color-surface: #fafafa;
+  --hl-color-surface-raised: #ffffff;
+
+  /* ── Color: brand green (from approved Hero palette) ───────── */
+  --hl-color-green-bright: #00df1f;
+  --hl-color-green-dark: #15803d;
+  --hl-color-green-accent: #00a884;
+  --hl-color-green-muted-bg: #ecfdf5;
+  --hl-color-green-muted-border: #bbf7d0;
+
+  /* ── Color: semantic ───────────────────────────────────────── */
+  --hl-color-primary: var(--hl-color-black);
+  --hl-color-primary-foreground: var(--hl-color-white);
+  --hl-color-accent: var(--hl-color-green-bright);
+  --hl-color-accent-muted: var(--hl-color-green-dark);
+  --hl-color-link: var(--hl-color-green-dark);
+  --hl-color-success: var(--hl-color-green-dark);
+  --hl-color-success-bg: var(--hl-color-green-muted-bg);
+
+  /* ── Typography: families (tokens only — fonts not loaded) ─── */
+  --hl-font-display: var(
+    --font-bricolage-grotesque,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif
+  );
+  --hl-font-body: var(
+    --font-work-sans,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif
+  );
+  --hl-font-mono: var(
+    --font-space-mono,
+    ui-monospace,
+    "Cascadia Code",
+    "Segoe UI Mono",
+    monospace
+  );
+
+  /* ── Typography: scale ─────────────────────────────────────── */
+  --hl-text-xs: 0.75rem;
+  --hl-text-sm: 0.875rem;
+  --hl-text-base: 1rem;
+  --hl-text-lg: 1.125rem;
+  --hl-text-xl: 1.25rem;
+  --hl-text-2xl: 1.5rem;
+  --hl-text-3xl: 1.875rem;
+  --hl-text-4xl: 2.25rem;
+  --hl-text-5xl: 3rem;
+
+  --hl-leading-tight: 1.15;
+  --hl-leading-snug: 1.35;
+  --hl-leading-normal: 1.5;
+  --hl-leading-relaxed: 1.65;
+
+  --hl-tracking-tight: -0.02em;
+  --hl-tracking-normal: 0;
+  --hl-tracking-wide: 0.04em;
+  --hl-tracking-wider: 0.08em;
+
+  --hl-font-weight-regular: 400;
+  --hl-font-weight-medium: 500;
+  --hl-font-weight-semibold: 600;
+  --hl-font-weight-bold: 700;
+
+  /* ── Spacing ───────────────────────────────────────────────── */
+  --hl-space-0: 0;
+  --hl-space-1: 0.25rem;
+  --hl-space-2: 0.5rem;
+  --hl-space-3: 0.75rem;
+  --hl-space-4: 1rem;
+  --hl-space-5: 1.25rem;
+  --hl-space-6: 1.5rem;
+  --hl-space-8: 2rem;
+  --hl-space-10: 2.5rem;
+  --hl-space-12: 3rem;
+  --hl-space-16: 4rem;
+  --hl-space-20: 5rem;
+  --hl-space-24: 6rem;
+  --hl-space-32: 8rem;
+
+  --hl-section-gap-sm: var(--hl-space-12);
+  --hl-section-gap: var(--hl-space-16);
+  --hl-section-gap-lg: var(--hl-space-24);
+  --hl-section-padding-x: var(--hl-space-6);
+  --hl-section-padding-y: var(--hl-space-16);
+
+  /* ── Border radius ─────────────────────────────────────────── */
+  --hl-radius-none: 0;
+  --hl-radius-sm: 0.25rem;
+  --hl-radius-md: 0.5rem;
+  --hl-radius-lg: 0.75rem;
+  --hl-radius-xl: 1rem;
+  --hl-radius-2xl: 1.25rem;
+  --hl-radius-full: 9999px;
+
+  /* ── Shadows (subtle — no heavy SaaS glow) ─────────────────── */
+  --hl-shadow-none: none;
+  --hl-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.04);
+  --hl-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.04);
+  --hl-shadow-md: 0 4px 12px rgb(0 0 0 / 0.06);
+  --hl-shadow-lg: 0 8px 24px rgb(0 0 0 / 0.08);
+
+  /* ── Container widths ──────────────────────────────────────── */
+  --hl-container-narrow: 40rem;
+  --hl-container-default: 72rem;
+  --hl-container-wide: 80rem;
+  --hl-container-prose: 42rem;
+
+  /* ── Breakpoints (for reference / custom media) ────────────── */
+  --hl-breakpoint-sm: 40rem;
+  --hl-breakpoint-md: 48rem;
+  --hl-breakpoint-lg: 64rem;
+  --hl-breakpoint-xl: 80rem;
+  --hl-breakpoint-2xl: 96rem;
+
+  /* ── Opacity ───────────────────────────────────────────────── */
+  --hl-opacity-disabled: 0.5;
+  --hl-opacity-muted: 0.7;
+  --hl-opacity-subtle: 0.55;
+  --hl-opacity-overlay: 0.88;
+
+  /* ── Z-index ───────────────────────────────────────────────── */
+  --hl-z-base: 0;
+  --hl-z-raised: 10;
+  --hl-z-dropdown: 100;
+  --hl-z-sticky: 200;
+  --hl-z-overlay: 300;
+  --hl-z-modal: 400;
+  --hl-z-toast: 500;
+
+  /* ── Motion ────────────────────────────────────────────────── */
+  --hl-duration-instant: 0ms;
+  --hl-duration-fast: 120ms;
+  --hl-duration-normal: 200ms;
+  --hl-duration-slow: 320ms;
+  --hl-duration-slower: 480ms;
+
+  --hl-ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --hl-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --hl-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --hl-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --hl-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  /* Colors */
+  --color-hl-black: var(--hl-color-black);
+  --color-hl-white: var(--hl-color-white);
+  --color-hl-foreground: var(--hl-color-foreground);
+  --color-hl-muted: var(--hl-color-muted);
+  --color-hl-subtle: var(--hl-color-subtle);
+  --color-hl-border: var(--hl-color-border);
+  --color-hl-border-strong: var(--hl-color-border-strong);
+  --color-hl-surface: var(--hl-color-surface);
+  --color-hl-surface-raised: var(--hl-color-surface-raised);
+  --color-hl-green-bright: var(--hl-color-green-bright);
+  --color-hl-green-dark: var(--hl-color-green-dark);
+  --color-hl-green-accent: var(--hl-color-green-accent);
+  --color-hl-green-muted-bg: var(--hl-color-green-muted-bg);
+  --color-hl-green-muted-border: var(--hl-color-green-muted-border);
+  --color-hl-primary: var(--hl-color-primary);
+  --color-hl-primary-foreground: var(--hl-color-primary-foreground);
+  --color-hl-accent: var(--hl-color-accent);
+  --color-hl-accent-muted: var(--hl-color-accent-muted);
+  --color-hl-success: var(--hl-color-success);
+  --color-hl-success-bg: var(--hl-color-success-bg);
+
+  /* Typography families */
+  --font-hl-display: var(--hl-font-display);
+  --font-hl-body: var(--hl-font-body);
+  --font-hl-mono: var(--hl-font-mono);
+
+  /* Radius */
+  --radius-hl-sm: var(--hl-radius-sm);
+  --radius-hl-md: var(--hl-radius-md);
+  --radius-hl-lg: var(--hl-radius-lg);
+  --radius-hl-xl: var(--hl-radius-xl);
+  --radius-hl-2xl: var(--hl-radius-2xl);
+  --radius-hl-full: var(--hl-radius-full);
+
+  /* Shadows */
+  --shadow-hl-xs: var(--hl-shadow-xs);
+  --shadow-hl-sm: var(--hl-shadow-sm);
+  --shadow-hl-md: var(--hl-shadow-md);
+  --shadow-hl-lg: var(--hl-shadow-lg);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --hl-section-padding-x: var(--hl-space-8);
+    --hl-section-padding-y: var(--hl-space-20);
+    --hl-section-gap: var(--hl-space-20);
+    --hl-section-gap-lg: var(--hl-space-32);
+  }
+}

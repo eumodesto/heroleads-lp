@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { HeroCardSlot } from "@/data/hero-layout";
+import { HERO_MOTION } from "../motion/hero-motion-config";
 import { HeroCardFrame } from "./HeroCardFrame";
 import {
   CardIconBadge,
@@ -57,7 +58,10 @@ export function CardAppointment({ slot }: { slot: HeroCardSlot }) {
           <p className="text-[14px] font-bold leading-none tracking-[-0.02em] text-[#111827]">
             29 Jun
           </p>
-          <p className="mt-1 text-[8.5px] font-semibold leading-none text-[#16a34a]">
+          <p
+            data-motion={HERO_MOTION.appointmentStatus}
+            className="mt-1 text-[8.5px] font-semibold leading-none text-[#16a34a]"
+          >
             Daqui a 2 dias
           </p>
         </div>

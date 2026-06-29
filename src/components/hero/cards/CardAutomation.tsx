@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { HeroCardSlot } from "@/data/hero-layout";
+import { HERO_MOTION } from "../motion/hero-motion-config";
 import { HeroCardFrame } from "./HeroCardFrame";
 import {
   CardIconBadge,
@@ -64,7 +65,10 @@ export function CardAutomation({ slot }: { slot: HeroCardSlot }) {
         </p>
       </div>
 
-      <div className="mt-3 flex items-start justify-center">
+      <div
+        data-motion={HERO_MOTION.automationFlow}
+        className="mt-3 flex items-start justify-center"
+      >
         <FlowStep icon={<IconFlowPerson size={HERO_ICON_SIZE.flow} />} label="Lead" />
         <FlowArrowRow />
         <FlowStep

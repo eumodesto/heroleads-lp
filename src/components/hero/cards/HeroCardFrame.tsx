@@ -1,5 +1,6 @@
 import type { HeroCardSlot } from "@/data/hero-layout";
 import { HERO_Z_INDEX } from "@/data/hero-layout";
+import { HERO_CARD_MOTION } from "../motion/hero-motion-config";
 
 type HeroCardFrameProps = {
   slot: HeroCardSlot;
@@ -14,6 +15,7 @@ export function HeroCardFrame({
 }: HeroCardFrameProps) {
   return (
     <div
+      data-motion={HERO_CARD_MOTION[slot.id]}
       className="absolute antialiased subpixel-antialiased"
       style={{
         left: slot.x,

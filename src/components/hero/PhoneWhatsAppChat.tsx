@@ -1,5 +1,9 @@
 import Image from "next/image";
 import { HERO_SCREEN } from "@/data/hero-layout";
+import {
+  HERO_MOTION,
+  whatsappMessageMotionTarget,
+} from "./motion/hero-motion-config";
 
 const ICON_PATH = "/icons/whatsapp-screen";
 
@@ -98,7 +102,10 @@ function StatusBar() {
 
 function ChatHeader() {
   return (
-    <div className="flex h-[41px] items-center gap-[7px] bg-[#075e54] px-[9px] pb-[8px] text-white shadow-[0_1px_0_rgba(0,0,0,0.08)]">
+    <div
+      data-motion={HERO_MOTION.whatsappHeader}
+      className="flex h-[41px] items-center gap-[7px] bg-[#075e54] px-[9px] pb-[8px] text-white shadow-[0_1px_0_rgba(0,0,0,0.08)]"
+    >
       <WhatsAppIcon name="back-arrow" size={15} className="size-[15px] shrink-0" />
       <div className="grid size-[28px] shrink-0 place-items-center overflow-hidden rounded-full bg-white/95">
         <WhatsAppIcon
@@ -147,6 +154,7 @@ function Bubble({ message }: { message: ChatMessage }) {
 
   return (
     <div
+      data-motion={whatsappMessageMotionTarget(message.id)}
       data-whatsapp-message={message.id}
       data-scroll-step={message.step}
       className={`relative z-10 flex ${incoming ? "justify-start" : "justify-end"}`}
@@ -202,7 +210,10 @@ function ChatBody() {
 function Composer() {
   return (
     <div className="flex items-center gap-[6px] bg-[#efe7dc] px-[8px] pb-[8px] pt-[5px]">
-      <div className="flex h-[27px] flex-1 items-center gap-[7px] rounded-full bg-white px-[8px] text-[9px] font-medium text-[#8b918b] shadow-[0_1px_2px_rgba(0,0,0,0.12)]">
+      <div
+        data-motion={HERO_MOTION.whatsappComposer}
+        className="flex h-[27px] flex-1 items-center gap-[7px] rounded-full bg-white px-[8px] text-[9px] font-medium text-[#8b918b] shadow-[0_1px_2px_rgba(0,0,0,0.12)]"
+      >
         <WhatsAppIcon name="emoji" size={15} className="size-[15px] shrink-0 opacity-75" />
         <span className="min-w-0 flex-1 truncate">Mensagem</span>
         <WhatsAppIcon

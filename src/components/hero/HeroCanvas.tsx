@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { computeHeroScale, HERO_CANVAS } from "@/data/hero-layout";
+import { HERO_MOTION } from "./motion/hero-motion-config";
 
 type HeroCanvasProps = {
   children: React.ReactNode;
@@ -53,6 +54,7 @@ export function HeroCanvas({ children }: HeroCanvasProps) {
           }}
         >
           <div
+            data-motion={HERO_MOTION.canvas}
             className="absolute left-0 top-0 origin-top-left bg-white"
             style={{
               width: HERO_CANVAS.width,

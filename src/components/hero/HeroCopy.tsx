@@ -1,9 +1,11 @@
 import { HERO_CANVAS, HERO_COPY, HERO_Z_INDEX } from "@/data/hero-layout";
+import { HERO_MOTION } from "./motion/hero-motion-config";
 
 export function HeroCopy() {
   return (
     <>
       <h1
+        data-motion={HERO_MOTION.title}
         className="absolute -translate-x-1/2 text-center font-semibold tracking-[-0.02em] text-black"
         style={{
           left: HERO_CANVAS.width / 2,
@@ -20,6 +22,7 @@ export function HeroCopy() {
       </h1>
 
       <p
+        data-motion={HERO_MOTION.subtitle}
         className="absolute -translate-x-1/2 text-center font-medium text-[#4f4f52]"
         style={{
           left: HERO_CANVAS.width / 2,

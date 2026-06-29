@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { HeroCardSlot } from "@/data/hero-layout";
+import { HERO_MOTION } from "../motion/hero-motion-config";
 import { HeroCardFrame } from "./HeroCardFrame";
 import { CardIconBadge } from "./icons";
 
@@ -22,14 +23,20 @@ export function CardConversion({ slot }: { slot: HeroCardSlot }) {
               Conversão
             </p>
           </div>
-          <p className="mt-2 text-[21px] font-bold leading-none tracking-[-0.03em] text-[#111827]">
+          <p
+            data-motion={HERO_MOTION.conversionValue}
+            className="mt-2 text-[21px] font-bold leading-none tracking-[-0.03em] text-[#111827]"
+          >
             +38%
           </p>
           <p className="mt-1 text-[9px] font-medium leading-none text-[#6b7280]">
             visitas agendadas
           </p>
         </div>
-        <div className="flex h-[58px] w-[92px] shrink-0 items-end justify-end">
+        <div
+          data-motion={HERO_MOTION.conversionChart}
+          className="flex h-[58px] w-[92px] shrink-0 items-end justify-end"
+        >
           <Image
             src="/images/hero/icon-chart.svg"
             alt=""

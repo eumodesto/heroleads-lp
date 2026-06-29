@@ -1,11 +1,13 @@
 import Image from "next/image";
 
 import { HERO_CANVAS, HERO_HEADER, HERO_Z_INDEX } from "@/data/hero-layout";
+import { HERO_MOTION } from "./motion/hero-motion-config";
 
 export function HeroHeader() {
   return (
     <>
       <a
+        data-motion={HERO_MOTION.header}
         href="#"
         className="absolute flex items-center gap-3"
         style={{
@@ -25,6 +27,7 @@ export function HeroHeader() {
       </a>
 
       <nav
+        data-motion={HERO_MOTION.header}
         className="absolute flex -translate-x-1/2 items-center gap-8 text-[15px] font-medium text-[#44464b]"
         style={{
           left: HERO_CANVAS.width / 2,
@@ -50,6 +53,7 @@ export function HeroHeader() {
       </nav>
 
       <a
+        data-motion={HERO_MOTION.header}
         href="#contato"
         className="absolute rounded-full bg-black px-6 py-3 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(0,0,0,0.12)] transition hover:bg-[#151515]"
         style={{

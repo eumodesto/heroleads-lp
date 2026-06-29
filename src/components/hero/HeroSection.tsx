@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { HERO_CANVAS, isHeroDebugEnabled } from "@/data/hero-layout";
+import { HERO_MOTION } from "./motion/hero-motion-config";
 import { HeroBackground } from "./HeroBackground";
 import { HeroCanvas } from "./HeroCanvas";
 import { HeroCards } from "./HeroCards";
@@ -18,6 +19,7 @@ export function HeroSection() {
   return (
     <HeroCanvas>
       <div
+        data-motion={HERO_MOTION.root}
         className="relative overflow-hidden bg-white"
         style={{
           width: HERO_CANVAS.width,

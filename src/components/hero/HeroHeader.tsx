@@ -30,7 +30,7 @@ export function HeroHeader() {
 
       <nav
         data-motion={HERO_MOTION.header}
-        className="absolute flex -translate-x-1/2 items-center gap-8 text-[15px] font-medium text-[#44464b]"
+        className="absolute flex -translate-x-1/2 items-center gap-8 font-hl-body text-[15px] font-medium text-[#44464b]"
         style={{
           left: HERO_CANVAS.width / 2,
           top: HERO_HEADER.nav.y,
@@ -57,7 +57,7 @@ export function HeroHeader() {
       <a
         data-motion={HERO_MOTION.header}
         href="#contato"
-        className="absolute rounded-full bg-black px-6 py-3 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(0,0,0,0.12)] transition hover:bg-[#151515]"
+        className="absolute rounded-full bg-black px-6 py-3 font-hl-body text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(0,0,0,0.12)] transition hover:bg-[#151515]"
         style={{
           left: HERO_HEADER.cta.x,
           top: HERO_HEADER.cta.y,

@@ -6,7 +6,7 @@ export function HeroCopy() {
     <>
       <h1
         data-motion={HERO_MOTION.title}
-        className="absolute text-center font-semibold tracking-[-0.02em] text-black"
+        className="absolute text-center font-hl-display font-semibold tracking-[-0.02em] text-black"
         style={{
           left: (HERO_CANVAS.width - HERO_COPY.headline.maxWidth) / 2,
           top: HERO_COPY.headline.y,
@@ -23,7 +23,7 @@ export function HeroCopy() {
 
       <p
         data-motion={HERO_MOTION.subtitle}
-        className="absolute text-center font-medium text-[#4f4f52]"
+        className="absolute text-center font-hl-body font-medium text-[#4f4f52]"
         style={{
           left: (HERO_CANVAS.width - HERO_COPY.subtitle.maxWidth) / 2,
           top: HERO_COPY.subtitle.y,

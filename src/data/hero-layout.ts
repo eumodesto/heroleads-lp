@@ -83,7 +83,7 @@ export const HERO_COPY = {
   headline: {
     y: 118,
     maxWidth: 920,
-    fontSize: 61,
+    fontSize: 59,
     lineHeight: 1.08,
   },
   subtitle: {

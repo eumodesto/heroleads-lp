@@ -1,6 +1,6 @@
 /**
  * Heroleads Design System — foundation tokens.
- * Fonts are declared here but not loaded yet; fallbacks apply until typography is wired.
+ * Brand fonts are loaded in layout.tsx; --font-* variables are wired on <html>.
  */
 
 :root {
@@ -31,7 +31,7 @@
   --hl-color-success: var(--hl-color-green-dark);
   --hl-color-success-bg: var(--hl-color-green-muted-bg);
 
-  /* ── Typography: families (tokens only — fonts not loaded) ─── */
+  /* ── Typography: families ──────────────────────────────────── */
   --hl-font-display: var(
     --font-bricolage-grotesque,
     system-ui,

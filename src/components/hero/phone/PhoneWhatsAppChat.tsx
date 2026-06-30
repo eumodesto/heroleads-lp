@@ -102,7 +102,7 @@ function ChatBody() {
       >
         <div
           data-motion={HERO_MOTION.whatsappChatStream}
-          className="relative flex flex-col gap-[7px] px-[9px] py-[8px] will-change-transform"
+          className="relative flex flex-col gap-[7px] px-[9px] pt-[8px] pb-[28px] will-change-transform"
         >
           <DatePill />
           {heroConversationMessages.map((message) => (

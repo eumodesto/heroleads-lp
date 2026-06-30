@@ -144,156 +144,153 @@ export function HeroMotion({ scope }: HeroMotionProps) {
             });
           };
         });
-
-        desktopScrollMedia.add("(max-width: 1023px)", () => {
-          setupStaticNarrative(root);
-
-          return () => {
-            resetScrollNarrative(root);
-          };
-        });
       };
 
       try {
         const media = gsap.matchMedia();
 
-        media.add(
-          {
-            motion: "(prefers-reduced-motion: no-preference)",
-            reduce: "(prefers-reduced-motion: reduce)",
-          },
-          (context) => {
-            if (context.conditions?.reduce) {
-              killScrollStory();
-              setHeroMotionState("complete");
-              if (scope.current) {
-                setupStaticNarrative(scope.current);
+        media.add("(min-width: 1024px)", () => {
+          media.add(
+            {
+              motion: "(prefers-reduced-motion: no-preference)",
+              reduce: "(prefers-reduced-motion: reduce)",
+            },
+            (context) => {
+              if (context.conditions?.reduce) {
+                killScrollStory();
+                setHeroMotionState("complete");
+                if (scope.current) {
+                  setupStaticNarrative(scope.current);
+                }
+                return;
               }
-              return;
-            }
 
-            gsap.set(glow, {
-              autoAlpha: 0.48,
-              scale: 0.86,
-              transformOrigin: "50% 60%",
-            });
-            gsap.set(phoneStage, {
-              autoAlpha: 0,
-              y: 42,
-              rotate: -2.5,
-              scale: 0.96,
-              transformOrigin: "50% 72%",
-            });
+              gsap.set(glow, {
+                autoAlpha: 0.48,
+                scale: 0.86,
+                transformOrigin: "50% 60%",
+              });
+              gsap.set(phoneStage, {
+                autoAlpha: 0,
+                y: 42,
+                rotate: -2.5,
+                scale: 0.96,
+                transformOrigin: "50% 72%",
+              });
 
-            if (scope.current) {
-              hideScenePeripherals(scope.current);
-            }
+              if (scope.current) {
+                hideScenePeripherals(scope.current);
+              }
 
-            setHeroMotionState("running");
+              setHeroMotionState("running");
 
-            const timeline = gsap.timeline({
-              defaults: { ease: "power3.out" },
-              onComplete: finishIntroAndStartStory,
-            });
+              const timeline = gsap.timeline({
+                defaults: { ease: "power3.out" },
+                onComplete: finishIntroAndStartStory,
+              });
 
-            timeline
-              .to(
-                glow,
-                {
-                  autoAlpha: 1,
-                  scale: 1.34,
-                  duration: INTRO_TIMING.glowFirstPulse,
-                  ease: "sine.inOut",
-                },
-                0,
-              )
-              .to(
-                glow,
-                {
-                  scale: 0.9,
-                  duration: INTRO_TIMING.glowSettle,
-                  ease: "sine.inOut",
-                },
-                0.78,
-              )
-              .to(
-                glow,
-                {
-                  scale: 1.28,
-                  duration: INTRO_TIMING.glowSecondPulse,
-                  ease: "sine.inOut",
-                },
-                1.14,
-              )
-              .to(
-                glow,
-                {
-                  scale: 1,
-                  duration: INTRO_TIMING.glowFinalSettle,
-                  ease: "sine.inOut",
-                },
-                1.66,
-              )
-              .to(
-                phoneStage,
-                {
-                  autoAlpha: 1,
-                  y: 0,
-                  rotate: 0,
-                  scale: 1,
-                  duration: INTRO_TIMING.phoneEnterDuration,
-                },
-                0.12,
-              )
-              .to(
-                phoneStage,
-                {
-                  rotate: 1.15,
-                  duration: INTRO_TIMING.phoneSwayDuration,
-                  ease: "sine.inOut",
-                },
-                1.08,
-              )
-              .to(
-                phoneStage,
-                {
-                  rotate: -0.62,
-                  duration: INTRO_TIMING.phoneSwayDuration,
-                  ease: "sine.inOut",
-                },
-                1.34,
-              )
-              .to(
-                phoneStage,
-                {
-                  rotate: 0.28,
-                  duration: INTRO_TIMING.phoneSwayDuration * 0.85,
-                  ease: "sine.inOut",
-                },
-                1.6,
-              )
-              .to(
-                phoneStage,
-                {
-                  rotate: 0,
-                  duration: INTRO_TIMING.phoneSwayDuration * 0.75,
-                  ease: "sine.inOut",
-                },
-                1.82,
-              );
+              timeline
+                .to(
+                  glow,
+                  {
+                    autoAlpha: 1,
+                    scale: 1.34,
+                    duration: INTRO_TIMING.glowFirstPulse,
+                    ease: "sine.inOut",
+                  },
+                  0,
+                )
+                .to(
+                  glow,
+                  {
+                    scale: 0.9,
+                    duration: INTRO_TIMING.glowSettle,
+                    ease: "sine.inOut",
+                  },
+                  0.78,
+                )
+                .to(
+                  glow,
+                  {
+                    scale: 1.28,
+                    duration: INTRO_TIMING.glowSecondPulse,
+                    ease: "sine.inOut",
+                  },
+                  1.14,
+                )
+                .to(
+                  glow,
+                  {
+                    scale: 1,
+                    duration: INTRO_TIMING.glowFinalSettle,
+                    ease: "sine.inOut",
+                  },
+                  1.66,
+                )
+                .to(
+                  phoneStage,
+                  {
+                    autoAlpha: 1,
+                    y: 0,
+                    rotate: 0,
+                    scale: 1,
+                    duration: INTRO_TIMING.phoneEnterDuration,
+                  },
+                  0.12,
+                )
+                .to(
+                  phoneStage,
+                  {
+                    rotate: 1.15,
+                    duration: INTRO_TIMING.phoneSwayDuration,
+                    ease: "sine.inOut",
+                  },
+                  1.08,
+                )
+                .to(
+                  phoneStage,
+                  {
+                    rotate: -0.62,
+                    duration: INTRO_TIMING.phoneSwayDuration,
+                    ease: "sine.inOut",
+                  },
+                  1.34,
+                )
+                .to(
+                  phoneStage,
+                  {
+                    rotate: 0.28,
+                    duration: INTRO_TIMING.phoneSwayDuration * 0.85,
+                    ease: "sine.inOut",
+                  },
+                  1.6,
+                )
+                .to(
+                  phoneStage,
+                  {
+                    rotate: 0,
+                    duration: INTRO_TIMING.phoneSwayDuration * 0.75,
+                    ease: "sine.inOut",
+                  },
+                  1.82,
+                );
 
-            gsap.ticker.wake();
-            timeline.play(0);
+              gsap.ticker.wake();
+              timeline.play(0);
 
-            return () => {
-              timeline.kill();
-              killScrollStory();
-            };
-          },
-        );
+              return () => {
+                timeline.kill();
+                killScrollStory();
+              };
+            },
+          );
+
+          return () => {
+            killScrollStory();
+          };
+        });
 
         return () => {
-          killScrollStory();
           media.revert();
         };
       } catch {

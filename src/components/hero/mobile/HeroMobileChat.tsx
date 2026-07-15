@@ -2,8 +2,8 @@ import {
   HERO_MOBILE_WALLPAPER,
 } from "@/data/hero-mobile-layout";
 import { heroConversationMessages } from "../data/hero-conversation";
-import { HERO_MOBILE_MOTION } from "./hero-mobile-motion-config";
-import { HeroMobileChatMessage } from "./HeroMobileChatMessage";
+import { heroMobileMessageMotionTarget, HERO_MOBILE_MOTION } from "./hero-mobile-motion-config";
+import { WhatsAppMessage } from "../phone/WhatsAppMessage";
 
 export function HeroMobileChat() {
   return (
@@ -31,10 +31,10 @@ export function HeroMobileChat() {
         <div className="absolute inset-0 bg-hl-white/10" aria-hidden="true" />
 
         <div className="relative h-[min(52svh,400px)] overflow-hidden">
-          <div className="relative h-full overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.4)_8%,black_18%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.4)_8%,black_18%,black_100%)]">
+          <div className="relative h-full overflow-hidden [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.5)_0%,black_10%,black_92%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.5)_0%,black_10%,black_92%,black_100%)]">
             <div
               data-motion={HERO_MOBILE_MOTION.chatStream}
-              className="relative flex flex-col gap-3 px-4 pb-8 pt-5 will-change-transform"
+              className="relative flex flex-col gap-3 px-4 pb-10 pt-5 will-change-transform"
             >
               <div className="flex shrink-0 justify-center">
                 <span
@@ -45,7 +45,12 @@ export function HeroMobileChat() {
                 </span>
               </div>
               {heroConversationMessages.map((message) => (
-                <HeroMobileChatMessage key={message.id} message={message} />
+                <WhatsAppMessage
+                  key={message.id}
+                  message={message}
+                  motionTarget={heroMobileMessageMotionTarget}
+                  variant="mobile"
+                />
               ))}
             </div>
           </div>

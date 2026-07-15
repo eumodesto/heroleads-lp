@@ -1,11 +1,11 @@
 import gsap from "gsap";
-import type { HeroCardSlotId } from "@/data/hero-layout";
-import { getHeroMobileChatScrollY } from "@/data/hero-mobile-scroll";
 import {
-  heroConversationMessages,
-  heroSceneCardReveals,
-  HERO_SCENE_CARD_IDS,
-} from "../data/hero-conversation";
+  computeMobileChatScrollOffsets,
+  getHeroMobileChatScrollY,
+  HERO_MOBILE_FIRST_CARD_ID,
+  HERO_MOBILE_SCENE_CARD_REVEALS,
+} from "@/data/hero-mobile-scroll";
+import { heroConversationMessages } from "../data/hero-conversation";
 import {
   HERO_MOBILE_MOTION,
   heroMobileCardMotionTarget,
@@ -13,130 +13,133 @@ import {
 } from "./hero-mobile-motion-config";
 
 const MESSAGE_ENTER_Y = 12;
-const FIRST_MESSAGE_ENTER_Y = 18;
-const FIRST_MESSAGE_ENTER_SCALE = 0.96;
 const CARD_ENTER_Y = 10;
 const CARD_ENTER_SCALE = 0.96;
 
 const FIRST_MESSAGE_ID = heroConversationMessages[0]?.id ?? "lead-ad";
 
-function dataMotionSelector(target: string) {
-  return `[data-motion="${target}"]`;
+function motionEl(scope: ParentNode, target: string): HTMLElement | null {
+  return scope.querySelector<HTMLElement>(`[data-motion="${target}"]`);
 }
 
-export function getMobileChatHiddenSelectors() {
-  return [
-    dataMotionSelector(HERO_MOBILE_MOTION.datePill),
-    ...heroConversationMessages.map((message) =>
-      dataMotionSelector(heroMobileMessageMotionTarget(message.id)),
-    ),
-  ];
-}
-
-export function getMobileSceneCardSelectors() {
-  return HERO_SCENE_CARD_IDS.map((cardId) =>
-    dataMotionSelector(heroMobileCardMotionTarget(cardId)),
+function motionEls(scope: ParentNode, targets: string[]): HTMLElement[] {
+  return targets.flatMap((target) =>
+    Array.from(scope.querySelectorAll<HTMLElement>(`[data-motion="${target}"]`)),
   );
 }
 
-export function hideMobileScenePeripherals(_scope: ParentNode) {
-  gsap.set(getMobileSceneCardSelectors(), { autoAlpha: 0 });
-  gsap.set(getMobileChatHiddenSelectors(), { autoAlpha: 0 });
+function allMessageTargets(): string[] {
+  return heroConversationMessages.map((message) =>
+    heroMobileMessageMotionTarget(message.id),
+  );
 }
 
-export function prepareMobilePostIntroScrollState(scope: ParentNode) {
-  const chatStream = scope.querySelector<HTMLElement>(
-    dataMotionSelector(HERO_MOBILE_MOTION.chatStream),
-  );
-  const messageSelectors = getMobileChatHiddenSelectors().filter((selector) =>
-    selector.includes("hero-mobile-message"),
-  );
-  const firstMessageSelector = dataMotionSelector(
+function allCardTargets(): string[] {
+  return HERO_MOBILE_SCENE_CARD_REVEALS.map(({ id }) => heroMobileCardMotionTarget(id));
+}
+
+/** Estado inicial da narrativa: 1ª mensagem + card novo lead visíveis; resto oculto. */
+export function setMobileScrollBaseline(scope: ParentNode) {
+  const chatStream = motionEl(scope, HERO_MOBILE_MOTION.chatStream);
+  const firstMessage = motionEl(
+    scope,
     heroMobileMessageMotionTarget(FIRST_MESSAGE_ID),
   );
-  const upcomingMessageSelectors = messageSelectors.filter(
-    (selector) => selector !== firstMessageSelector,
+  const datePill = motionEl(scope, HERO_MOBILE_MOTION.datePill);
+  const firstCard = motionEl(
+    scope,
+    heroMobileCardMotionTarget(HERO_MOBILE_FIRST_CARD_ID),
   );
 
-  gsap.set(getMobileSceneCardSelectors(), {
-    autoAlpha: 0,
-    y: CARD_ENTER_Y,
-    scale: CARD_ENTER_SCALE,
-    transformOrigin: "50% 50%",
-  });
+  if (datePill) {
+    gsap.set(datePill, { autoAlpha: 1, y: 0, visibility: "visible" });
+  }
 
-  gsap.set(upcomingMessageSelectors, {
-    autoAlpha: 0,
-    y: MESSAGE_ENTER_Y,
-    scale: 1,
-    transformOrigin: "50% 100%",
-  });
+  if (firstMessage) {
+    gsap.set(firstMessage, {
+      autoAlpha: 1,
+      y: 0,
+      scale: 1,
+      opacity: 1,
+      visibility: "visible",
+    });
+  }
 
-  gsap.set(firstMessageSelector, {
-    autoAlpha: 0,
-    y: FIRST_MESSAGE_ENTER_Y,
-    scale: FIRST_MESSAGE_ENTER_SCALE,
-    transformOrigin: "50% 100%",
-  });
-
-  gsap.set(dataMotionSelector(HERO_MOBILE_MOTION.datePill), {
-    autoAlpha: 0,
-    y: 8,
-  });
+  if (firstCard) {
+    gsap.set(firstCard, {
+      autoAlpha: 1,
+      y: 0,
+      scale: 1,
+      visibility: "visible",
+    });
+  }
 
   if (chatStream) {
     gsap.set(chatStream, { y: 0 });
   }
-}
 
-export function playMobileFirstMessageEntrance(_scope: ParentNode) {
-  const firstMessageSelector = dataMotionSelector(
-    heroMobileMessageMotionTarget(FIRST_MESSAGE_ID),
-  );
-  const datePill = dataMotionSelector(HERO_MOBILE_MOTION.datePill);
+  motionEls(scope, allMessageTargets()).forEach((el) => {
+    if (el === firstMessage) {
+      return;
+    }
+    gsap.set(el, {
+      autoAlpha: 0,
+      y: MESSAGE_ENTER_Y,
+      scale: 1,
+      visibility: "hidden",
+      transformOrigin: "50% 100%",
+    });
+  });
 
-  gsap
-    .timeline({ defaults: { ease: "power3.out" } })
-    .to(datePill, { autoAlpha: 1, y: 0, duration: 0.36 }, 0)
-    .to(
-      firstMessageSelector,
-      { autoAlpha: 1, y: 0, scale: 1, opacity: 1, duration: 0.62 },
-      0.06,
-    );
+  motionEls(scope, allCardTargets()).forEach((el) => {
+    if (el === firstCard) {
+      return;
+    }
+    gsap.set(el, {
+      autoAlpha: 0,
+      y: CARD_ENTER_Y,
+      scale: CARD_ENTER_SCALE,
+      visibility: "hidden",
+      transformOrigin: "50% 50%",
+    });
+  });
 }
 
 export function appendMobileScrollNarrativeToTimeline(
   timeline: gsap.core.Timeline,
   scope: ParentNode,
+  scrollOffsets?: Record<string, number>,
 ) {
-  const chatStream = scope.querySelector<HTMLElement>(
-    dataMotionSelector(HERO_MOBILE_MOTION.chatStream),
-  );
+  const chatStream = motionEl(scope, HERO_MOBILE_MOTION.chatStream);
+  const offsets = scrollOffsets ?? computeMobileChatScrollOffsets(scope);
 
   heroConversationMessages.forEach((message, index) => {
     if (index === 0) {
       return;
     }
 
-    const messageSelector = dataMotionSelector(
-      heroMobileMessageMotionTarget(message.id),
-    );
+    const messageEl = motionEl(scope, heroMobileMessageMotionTarget(message.id));
+    if (!messageEl) {
+      return;
+    }
+
     const segmentDuration = message.scrollEnd - message.scrollStart;
-    const chatScrollY = getHeroMobileChatScrollY(message.id);
+    const chatScrollY = getHeroMobileChatScrollY(message.id, offsets);
 
     timeline.to(
-      messageSelector,
+      messageEl,
       {
         autoAlpha: 1,
         y: 0,
         scale: 1,
+        visibility: "visible",
         duration: segmentDuration * 0.55,
         ease: "power2.out",
       },
       message.scrollStart,
     );
 
-    if (chatStream && chatScrollY !== 0) {
+    if (chatStream) {
       timeline.to(
         chatStream,
         {
@@ -149,14 +152,34 @@ export function appendMobileScrollNarrativeToTimeline(
     }
   });
 
-  heroSceneCardReveals.forEach(({ id, scrollStart }) => {
+  HERO_MOBILE_SCENE_CARD_REVEALS.forEach(({ id, scrollStart }, index) => {
+    if (index === 0) {
+      return;
+    }
+
+    const previousId = HERO_MOBILE_SCENE_CARD_REVEALS[index - 1]!.id;
+    const previousCard = motionEl(scope, heroMobileCardMotionTarget(previousId));
+    if (previousCard) {
+      timeline.to(
+        previousCard,
+        { autoAlpha: 0, duration: 0.05, ease: "none" },
+        scrollStart,
+      );
+    }
+
+    const cardEl = motionEl(scope, heroMobileCardMotionTarget(id));
+    if (!cardEl) {
+      return;
+    }
+
     timeline.to(
-      dataMotionSelector(heroMobileCardMotionTarget(id)),
+      cardEl,
       {
         autoAlpha: 1,
         y: 0,
         scale: 1,
-        duration: 0.1,
+        visibility: "visible",
+        duration: 0.12,
         ease: "power2.out",
       },
       scrollStart,
@@ -165,53 +188,56 @@ export function appendMobileScrollNarrativeToTimeline(
 }
 
 export function setupMobileStaticNarrative(scope: ParentNode) {
-  gsap.set(getMobileChatHiddenSelectors(), {
-    autoAlpha: 1,
-    y: 0,
-    scale: 1,
-    opacity: 1,
-    clearProps: "transform,opacity,visibility,scale",
-  });
-  gsap.set(getMobileSceneCardSelectors(), {
-    autoAlpha: 1,
-    y: 0,
-    scale: 1,
-    clearProps: "transform,opacity,visibility,scale",
+  const offsets = computeMobileChatScrollOffsets(scope);
+
+  motionEls(scope, [
+    HERO_MOBILE_MOTION.datePill,
+    ...allMessageTargets(),
+  ]).forEach((el) => {
+    gsap.set(el, {
+      autoAlpha: 1,
+      y: 0,
+      scale: 1,
+      opacity: 1,
+      visibility: "visible",
+      clearProps: "transform,opacity,visibility,scale",
+    });
   });
 
-  const chatStream = scope.querySelector<HTMLElement>(
-    dataMotionSelector(HERO_MOBILE_MOTION.chatStream),
-  );
+  motionEls(scope, allCardTargets()).forEach((el) => {
+    gsap.set(el, {
+      autoAlpha: 1,
+      y: 0,
+      scale: 1,
+      visibility: "visible",
+      clearProps: "transform,opacity,visibility,scale",
+    });
+  });
+
+  const chatStream = motionEl(scope, HERO_MOBILE_MOTION.chatStream);
   const lastMessage = heroConversationMessages.at(-1);
   if (chatStream && lastMessage) {
     gsap.set(chatStream, {
-      y: getHeroMobileChatScrollY(lastMessage.id),
-      clearProps: "transform",
+      y: getHeroMobileChatScrollY(lastMessage.id, offsets),
     });
   }
 }
 
 export function resetMobileScrollNarrative(scope: ParentNode) {
-  const chatStream = scope.querySelector<HTMLElement>(
-    dataMotionSelector(HERO_MOBILE_MOTION.chatStream),
-  );
+  const chatStream = motionEl(scope, HERO_MOBILE_MOTION.chatStream);
 
-  gsap.set(getMobileChatHiddenSelectors(), {
-    clearProps: "opacity,visibility,transform,scale",
+  motionEls(scope, [
+    HERO_MOBILE_MOTION.datePill,
+    ...allMessageTargets(),
+  ]).forEach((el) => {
+    gsap.set(el, { clearProps: "opacity,visibility,transform,scale" });
   });
-  gsap.set(getMobileSceneCardSelectors(), {
-    clearProps: "opacity,visibility,transform,scale",
+
+  motionEls(scope, allCardTargets()).forEach((el) => {
+    gsap.set(el, { clearProps: "opacity,visibility,transform,scale" });
   });
 
   if (chatStream) {
     gsap.set(chatStream, { clearProps: "transform" });
   }
-}
-
-export function isMobileSceneCardId(
-  cardId: HeroCardSlotId,
-): cardId is (typeof HERO_SCENE_CARD_IDS)[number] {
-  return HERO_SCENE_CARD_IDS.includes(
-    cardId as (typeof HERO_SCENE_CARD_IDS)[number],
-  );
 }

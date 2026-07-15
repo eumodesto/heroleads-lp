@@ -24,5 +24,28 @@ body {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+}
+
+/* Mobile hero: conteúdo inicial visível sem JS; GSAP sobrescreve via inline styles no scroll */
+@media (max-width: 1023px) {
+  [data-motion="hero-mobile-root"] [data-motion="hero-mobile-date-pill"],
+  [data-motion="hero-mobile-root"] [data-motion="hero-mobile-message-lead-ad"],
+  [data-motion="hero-mobile-root"] [data-motion="hero-mobile-card-new-lead"],
+  [data-motion="hero-mobile-root"] [data-motion^="hero-mobile-headline-line-inner"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  [data-motion="hero-mobile-root"] [data-motion^="hero-mobile-message-"]:not([data-motion="hero-mobile-message-lead-ad"]) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  [data-motion="hero-mobile-root"] [data-motion^="hero-mobile-card-"]:not([data-motion="hero-mobile-card-new-lead"]) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }

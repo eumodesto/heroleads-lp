@@ -249,3 +249,18 @@ export const HERO_NARRATIVE_CARD_IDS = ["new-lead", "property", "appointment"] a
 
 /** @deprecated Todos os cards participam da cena */
 export const HERO_SCROLL_ONLY_HIDDEN_CARD_IDS = [] as const;
+
+/** Ordem narrativa dos cards no scroll — igual à sequência de `heroSceneCardReveals`. */
+export function getHeroSceneCardRevealOrder(): (typeof HERO_SCENE_CARD_IDS)[number][] {
+  const seen = new Set<(typeof HERO_SCENE_CARD_IDS)[number]>();
+  const order: (typeof HERO_SCENE_CARD_IDS)[number][] = [];
+
+  for (const { id } of heroSceneCardReveals) {
+    if (!seen.has(id)) {
+      seen.add(id);
+      order.push(id);
+    }
+  }
+
+  return order;
+}

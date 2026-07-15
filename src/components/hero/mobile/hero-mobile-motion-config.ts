@@ -7,6 +7,9 @@ export const HERO_MOBILE_MOTION = {
   chat: "hero-mobile-chat",
   chatStream: "hero-mobile-chat-stream",
   datePill: "hero-mobile-date-pill",
+  headline: "hero-mobile-headline",
+  headlineLine: "hero-mobile-headline-line",
+  headlineLineInner: "hero-mobile-headline-line-inner",
 } as const;
 
 export type HeroMobileMessageMotionTarget<TMessageId extends string = string> =
